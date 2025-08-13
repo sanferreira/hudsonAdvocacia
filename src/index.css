@@ -8,48 +8,48 @@
 
 @layer base {
   :root {
-    /* Core Colors - Professional Law Firm Palette */
+    /* Core Colors - Dark and Neutral Palette */
     --background: 0 0% 100%;
-    --foreground: 220 27% 18%;
+    --foreground: 0 0% 15%;
     
     /* Brand Colors */
-    --primary: 221 83% 23%; /* Deep Navy Blue */
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 221 70% 35%;
+    --primary: 200 12% 20%; /* #2e363a - Dark blue-gray */
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 200 12% 30%;
     
-    --accent: 45 93% 47%; /* Elegant Gold */
-    --accent-foreground: 220 27% 18%;
-    --accent-light: 45 86% 62%;
+    --accent: 48 45% 66%; /* #d6c47c - Muted gold/beige */
+    --accent-foreground: 0 0% 10%;
+    --accent-light: 48 35% 75%;
     
     /* Neutral Palette */
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 27% 18%;
+    --secondary: 0 0% 19%; /* #303030 - Dark neutral gray */
+    --secondary-foreground: 0 0% 98%;
     
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 200 8% 95%;
+    --muted-foreground: 200 8% 40%;
     
     --card: 0 0% 100%;
-    --card-foreground: 220 27% 18%;
+    --card-foreground: 0 0% 15%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 220 27% 18%;
+    --popover-foreground: 0 0% 15%;
     
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 23%;
+    --border: 200 8% 90%;
+    --input: 200 8% 90%;
+    --ring: 200 12% 20%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
     /* Professional Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(221 83% 23%) 0%, hsl(221 70% 35%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(45 93% 47%) 0%, hsl(45 86% 62%) 100%);
-    --gradient-elegant: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 96%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(200 12% 20%) 0%, hsl(200 12% 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(48 45% 66%) 0%, hsl(48 35% 75%) 100%);
+    --gradient-elegant: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(200 8% 95%) 100%);
     
     /* Professional Shadows */
-    --shadow-elegant: 0 10px 40px -10px hsl(221 83% 23% / 0.15);
-    --shadow-card: 0 4px 20px -2px hsl(221 83% 23% / 0.1);
-    --shadow-hover: 0 8px 30px -5px hsl(221 83% 23% / 0.2);
+    --shadow-elegant: 0 10px 40px -10px hsl(200 12% 20% / 0.15);
+    --shadow-card: 0 4px 20px -2px hsl(200 12% 20% / 0.1);
+    --shadow-hover: 0 8px 30px -5px hsl(200 12% 20% / 0.2);
     
     /* Typography Scale */
     --font-heading: 'Playfair Display', serif;
