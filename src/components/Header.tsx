@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { Menu, X, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   const navItems = [
-    { name: 'Início', href: '#inicio' },
-    { name: 'Sobre', href: '#sobre' },
-    { name: 'Áreas de Atuação', href: '#areas' },
-    { name: 'Notícias', href: '#noticias' },
-    { name: 'Contato', href: '#contato' },
+    { name: 'Início', href: '/' },
+    { name: 'Sobre', href: '/sobre' },
+    { name: 'Áreas de Atuação', href: '/areas-de-atuacao' },
+    { name: 'Notícias', href: '/noticias' },
+    { name: 'Contato', href: '/contato' },
   ];
 
   return (
@@ -40,7 +42,7 @@ const Header = () => {
           <div className="flex justify-between items-center py-4">
             
             {/* Logo */}
-            <div className="flex items-center space-x-2">
+            <Link to="/" className="flex items-center space-x-2">
               <div className="w-12 h-12 bg-gradient-accent rounded-lg flex items-center justify-center">
                 <span className="text-accent-foreground font-bold text-xl">AD</span>
               </div>
@@ -48,26 +50,30 @@ const Header = () => {
                 <h1 className="text-xl font-bold text-primary">Advocacia Desouza</h1>
                 <p className="text-sm text-muted-foreground">Excelência em Direito</p>
               </div>
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
-                  className="text-foreground hover:text-primary transition-colors font-medium relative group"
+                  to={item.href}
+                  className={`text-foreground hover:text-primary transition-colors font-medium relative group ${
+                    location.pathname === item.href ? 'text-primary' : ''
+                  }`}
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
-                </a>
+                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent transition-all duration-300 ${
+                    location.pathname === item.href ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}></span>
+                </Link>
               ))}
             </nav>
 
             {/* CTA Button and Mobile Menu */}
             <div className="flex items-center space-x-4">
-              <Button variant="default" className="hidden md:flex btn-accent">
-                Consultoria Gratuita
+              <Button variant="default" className="hidden md:flex btn-accent" asChild>
+                <Link to="/contato">Consultoria Gratuita</Link>
               </Button>
               
               {/* Mobile Menu Button */}
@@ -84,17 +90,19 @@ const Header = () => {
           {isMenuOpen && (
             <nav className="lg:hidden border-t border-border py-4 animate-fade-up">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
-                  className="block py-3 text-foreground hover:text-primary transition-colors font-medium"
+                  to={item.href}
+                  className={`block py-3 text-foreground hover:text-primary transition-colors font-medium ${
+                    location.pathname === item.href ? 'text-primary' : ''
+                  }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
-              <Button variant="default" className="w-full mt-4 btn-accent">
-                Consultoria Gratuita
+              <Button variant="default" className="w-full mt-4 btn-accent" asChild>
+                <Link to="/contato">Consultoria Gratuita</Link>
               </Button>
             </nav>
           )}
