@@ -7,7 +7,7 @@ const AboutPage = () => {
     <div className="min-h-screen">
       <Header />
       <main>
-        <div className="pt-20">
+        <div>
           <About />
         </div>
       </main>

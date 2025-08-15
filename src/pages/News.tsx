@@ -7,7 +7,7 @@ const NewsPage = () => {
     <div className="min-h-screen">
       <Header />
       <main>
-        <div className="pt-20">
+        <div>
           <News />
         </div>
       </main>

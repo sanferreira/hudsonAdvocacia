@@ -36,9 +36,9 @@ const Hero = () => {
               Consultoria Gratuita
               <ChevronRight className="ml-2" size={20} />
             </Button>
-            <Button size="lg" variant="outline" className="btn-outline text-lg px-8 py-4 text-primary-foreground border-primary-foreground hover:bg-primary-foreground hover:text-primary">
+            {/* <Button size="lg" variant="outline" className="btn-outline text-lg px-8 py-4 text-primary border-primary-foreground hover:bg-primary-foreground hover:text-primary">
               Nossas Especialidades
-            </Button>
+            </Button> */}
           </div>
           
           {/* Stats */}

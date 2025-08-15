@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Scale, Shield, Heart } from 'lucide-react';
-import aboutPhoto from '@/assets/about-photo.jpg';
+import aboutPhoto from '@/assets/Foto 7.jpg';
 
 const About = () => {
   const values = [
@@ -51,7 +51,7 @@ const About = () => {
                 <img 
                   src={aboutPhoto} 
                   alt="Dra. Ana Desouza - Advogada especialista"
-                  className="w-full h-[600px] object-cover"
+                  className="w-full h-[730px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
               </div>
