@@ -8,9 +8,10 @@ import {
   Mail, 
   Clock,
   Send,
-  CheckCircle
+  CheckCircle,
+  Building
 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast'; // Assumindo que você tem esse hook
 
 const Contact = () => {
   const { toast } = useToast();
@@ -22,16 +23,16 @@ const Contact = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Simulate form submission
+    // Simula o envio do formulário
     toast({
       title: "Mensagem enviada com sucesso!",
-      description: "Entraremos em contato em breve.",
+      description: "Agradecemos o seu contato. Retornaremos em breve.",
     });
 
-    // Reset form
+    // Limpa o formulário
     setFormData({
       name: '',
       email: '',
@@ -41,7 +42,7 @@ const Contact = () => {
     });
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -51,205 +52,116 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      title: 'Endereço',
-      details: ['Av. Paulista, 1000 - Conjunto 45', 'Bela Vista, São Paulo - SP', 'CEP: 01310-100']
+      title: 'Nosso Endereço',
+      details: 'Av. Paulista, 1000 - São Paulo, SP'
     },
     {
       icon: Phone,
-      title: 'Telefones',
-      details: ['(11) 99999-9999', '(11) 3333-4444', 'WhatsApp: (11) 99999-9999']
+      title: 'Telefone & WhatsApp',
+      details: '(11) 99999-9999'
     },
     {
       icon: Mail,
-      title: 'E-mail',
-      details: ['contato@escritorio.adv.br', 'atendimento@escritorio.adv.br', 'urgent@escritorio.adv.br']
+      title: 'E-mail para Contato',
+      details: 'contato@hudsontrajao.adv.br'
     },
     {
       icon: Clock,
       title: 'Horário de Atendimento',
-      details: ['Segunda a Sexta: 8h às 18h', 'Sábado: 8h às 12h', 'Urgências: 24h']
+      details: 'Segunda a Sexta, das 8h às 18h'
     }
   ];
 
   return (
-    <section id="contato" className="section-padding bg-background">
+    <section id="contato" className="section-padding bg-gray-50/50">
       <div className="container mx-auto">
         
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Entre em Contato
+            Fale <span className="text-gradient">Conosco</span>
           </h2>
-          <p className="text-xl text-elegant max-w-2xl mx-auto">
-            Estamos prontos para ouvir seu caso e oferecer a melhor solução jurídica. 
-            Agende sua consulta gratuita.
+             <div className="w-28 h-1 bg-accent mb-6"></div>
+          <p className="text-lg text-primary/80 max-w-3xl">
+            Estamos aqui para ouvir você. Utilize o formulário abaixo ou nossos canais de contato para dar o primeiro passo em direção à solução que você precisa.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
+        <div className="grid lg:grid-cols-6 gap-12">
           
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <div className="card-elegant p-8">
+          {/* Coluna de Informações (2/5) */}
+          <div className="lg:col-span-2 space-y-8">
+            <div className="p-8 bg-white rounded-xl shadow-lg border h-[540px] border-black/5">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-16 h-16 bg-gradient-accent rounded-xl flex items-center justify-center">
+                  <Building size={32} className="text-accent-foreground"/>
+                </div>
+                <h3 className="text-2xl font-bold text-primary">Informações de Contato</h3>
+              </div>
+              
+              <div className="space-y-6">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex items-start gap-4">
+                    <info.icon className="w-6 h-6 text-accent mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-semibold text-primary">{info.title}</h4>
+                      <p className="text-primary/80 mb-6">{info.details}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+           
+          </div>
+
+          
+
+
+          <div className="lg:col-span-4">
+            <div className="bg-white rounded-xl shadow-lg p-8 md:p-10 border border-black/5 ">
               <h3 className="text-2xl font-bold text-primary mb-6">
                 Envie sua Mensagem
               </h3>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                      Nome Completo *
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Seu nome completo"
-                      className="w-full"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                      E-mail *
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="seu@email.com"
-                      className="w-full"
-                    />
-                  </div>
+                  <Input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder="Nome Completo *" />
+                  <Input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} placeholder="Seu melhor e-mail *" />
                 </div>
-
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                      Telefone *
-                    </label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="(11) 99999-9999"
-                      className="w-full"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
-                      Área de Interesse
-                    </label>
-                    <Input
-                      id="subject"
-                      name="subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="Ex: Direito Trabalhista"
-                      className="w-full"
-                    />
-                  </div>
+                  <Input id="phone" name="phone" type="tel" required value={formData.phone} onChange={handleChange} placeholder="Telefone / WhatsApp *" />
+                  <Input id="subject" name="subject" type="text" value={formData.subject} onChange={handleChange} placeholder="Área de Interesse (Ex: Divórcio)" />
                 </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                    Mensagem *
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Descreva brevemente seu caso ou dúvida..."
-                    rows={6}
-                    className="w-full"
-                  />
+                <Textarea id="message" name="message" required value={formData.message} onChange={handleChange} placeholder="Descreva brevemente seu caso ou sua dúvida *" rows={5} />
+                
+                <div className="pt-2">
+                  <Button type="submit" size="lg" className="w-full btn-accent">
+                    <Send size={20} className="mr-2" />
+                    Enviar Mensagem
+                  </Button>
                 </div>
-
-                <Button type="submit" size="lg" className="w-full btn-accent">
-                  <Send size={20} className="mr-2" />
-                  Enviar Mensagem
-                </Button>
               </form>
-
-              {/* Guarantees */}
-              <div className="mt-8 p-6 bg-muted/50 rounded-lg">
-                <h4 className="font-semibold text-primary mb-4">Nossos Compromissos:</h4>
-                <div className="grid md:grid-cols-2 gap-3">
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle size={16} className="text-accent" />
-                    <span className="text-sm">Resposta em até 24h</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle size={16} className="text-accent" />
-                    <span className="text-sm">Consulta inicial gratuita</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle size={16} className="text-accent" />
-                    <span className="text-sm">Sigilo absoluto</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle size={16} className="text-accent" />
-                    <span className="text-sm">Atendimento personalizado</span>
-                  </div>
+              
+              <div className="mt-8 pt-6 border-t">
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div className="flex items-center justify-center gap-2 text-sm text-primary/80"><CheckCircle size={16} className="text-accent" /><span>Sigilo Absoluto</span></div>
+                  <div className="flex items-center justify-center gap-2 text-sm text-primary/80"><CheckCircle size={16} className="text-accent" /><span>Resposta Rápida</span></div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6">
-            {contactInfo.map((info, index) => (
-              <div key={index} className="card-elegant p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-accent rounded-lg flex items-center justify-center flex-shrink-0">
-                    <info.icon className="text-accent-foreground" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-primary mb-2">{info.title}</h4>
-                    {info.details.map((detail, detailIndex) => (
-                      <p key={detailIndex} className="text-elegant text-sm mb-1">
-                        {detail}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {/* Emergency Contact */}
-            <div className="card-elegant p-6 bg-gradient-to-r from-accent/10 to-accent-light/10 border-accent/20">
-              <h4 className="font-semibold text-primary mb-2">Atendimento de Urgência</h4>
-              <p className="text-elegant text-sm mb-3">
-                Para casos urgentes, estamos disponíveis 24 horas por dia.
-              </p>
-              <Button variant="outline" size="sm" className="btn-outline w-full">
-                (11) 99999-9999
-              </Button>
-            </div>
-
-            {/* Map placeholder */}
-            <div className="card-elegant p-6">
-              <h4 className="font-semibold text-primary mb-4">Nossa Localização</h4>
-              <div className="w-full h-48 bg-muted rounded-lg flex items-center justify-center">
-                <p className="text-muted-foreground text-sm">Mapa interativo</p>
               </div>
             </div>
           </div>
         </div>
+         <div className="w-full h-80 rounded-xl mt-5 overflow-hidden shadow-lg border border-black/5">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.145711833055!2d-46.656534584488!3d-23.56309946754425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5994b61e117d%3A0x629841808a3f8c87!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1678886562432!5m2!1spt-BR!2sbr"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen="true"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
       </div>
     </section>
   );

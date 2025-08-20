@@ -1,73 +1,64 @@
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube
-} from 'lucide-react';
+import { Scale, MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: 'Início', href: '#inicio' },
-    { name: 'Sobre', href: '#sobre' },
-    { name: 'Áreas de Atuação', href: '#areas' },
-    { name: 'Notícias', href: '#noticias' },
-    { name: 'Contato', href: '#contato' }
+    { name: 'Início', href: '/' },
+    { name: 'Sobre Nós', href: '/sobre' },
+    { name: 'Áreas de Atuação', href: '/areas-de-atuacao' },
+    { name: 'Publicações', href: '/noticias' },
+    { name: 'Fale Conosco', href: 'contato' }
   ];
 
+  // Áreas de atuação baseadas nos documentos fornecidos
   const practiceAreas = [
-    'Direito Empresarial',
-    'Direito Trabalhista',
-    'Direito Civil',
-    'Direito Imobiliário',
-    'Direito Previdenciário',
-    'Direito de Família'
+    { name: 'Divórcio Consensual e Litigioso', href: '/areas-de-atuacao' },
+    { name: 'Guarda de Menores', href: '/areas-de-atuacao' },
+    { name: 'Pensão Alimentícia', href: '/areas-de-atuacao' },
+    { name: 'Inventário e Planejamento Sucessório', href: '/areas-de-atuacao' },
+    { name: 'Assessoria para FIV', href: '/areas-de-atuacao' },
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
     { icon: Instagram, href: '#', label: 'Instagram' },
     { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Youtube, href: '#', label: 'YouTube' }
+    { icon: Facebook, href: '#', label: 'Facebook' },
   ];
 
   return (
     <footer className="bg-primary text-primary-foreground">
+      <div className="border-t-4 border-accent"></div>
       
-      {/* Main Footer Content */}
+      {/* Conteúdo Principal do Footer */}
       <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           
-          {/* Logo and Description */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-accent-foreground font-bold text-xl">AD</span>
+          {/* Logo e Descrição */}
+          <div className="md:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-gradient-accent rounded-lg flex items-center justify-center flex-shrink-0">
+                <Scale className="text-accent-foreground" size={24} />
               </div>
               <div>
-                <h3 className="text-xl font-bold">Advocacia Desouza</h3>
-                <p className="text-sm opacity-80">Excelência em Direito</p>
+                <h3 className="text-xl font-bold text-white">Hudson Trajano</h3>
+                <p className="text-sm text-white/80 -mt-1">Advocacia</p>
               </div>
             </div>
             
-            <p className="text-primary-foreground/80 mb-6 leading-relaxed">
-              Mais de 15 anos de experiência oferecendo soluções jurídicas 
-              inovadoras e personalizadas para nossos clientes.
+            <p className="text-primary-foreground/70 mb-6 leading-relaxed text-sm">
+              Com uma advocacia jovem e moderna, aliada à sensibilidade e atenção humanizada, construímos soluções seguras e éticas para famílias e patrimônios. 
             </p>
 
-            {/* Social Media */}
-            <div className="flex space-x-4">
+            <div className="flex space-x-3">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 bg-primary-light rounded-lg flex items-center justify-center hover:bg-accent transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-white/80 hover:bg-accent hover:text-white transition-all duration-300"
                 >
                   <social.icon size={20} />
                 </a>
@@ -75,117 +66,66 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Links Rápidos */}
           <div>
-            <h4 className="text-lg font-semibold mb-6">Links Rápidos</h4>
+            <h4 className="text-lg font-semibold text-white mb-6">Navegação</h4>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a 
-                    href={link.href}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors flex items-center group"
-                  >
-                    <span className="group-hover:translate-x-1 transition-transform">
-                      {link.name}
-                    </span>
+                  <a href={link.href} className="text-primary-foreground/70 hover:text-accent transition-colors">
+                    {link.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Practice Areas */}
+          {/* Áreas de Atuação */}
           <div>
-            <h4 className="text-lg font-semibold mb-6">Áreas de Atuação</h4>
+            <h4 className="text-lg font-semibold text-white mb-6">Nossa Especialidade</h4>
             <ul className="space-y-3">
               {practiceAreas.map((area, index) => (
                 <li key={index}>
-                  <a 
-                    href="#areas"
-                    className="text-primary-foreground/80 hover:text-accent transition-colors text-sm flex items-center group"
-                  >
-                    <span className="group-hover:translate-x-1 transition-transform">
-                      {area}
-                    </span>
+                  <a href={area.href} className="text-primary-foreground/70 hover:text-accent transition-colors">
+                    {area.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contato */}
           <div>
-            <h4 className="text-lg font-semibold mb-6">Contato</h4>
-            <div className="space-y-4">
-              
-              <div className="flex items-start space-x-3">
-                <MapPin size={20} className="text-accent mt-1 flex-shrink-0" />
-                <div className="text-sm text-primary-foreground/80">
-                  <p>Av. Paulista, 1000</p>
-                  <p>Conjunto 45</p>
-                  <p>São Paulo - SP</p>
-                </div>
+            <h4 className="text-lg font-semibold text-white mb-6">Fale Conosco</h4>
+            <div className="space-y-4 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="text-accent mt-1 flex-shrink-0" />
+                <p className="text-primary-foreground/70">Av. Paulista, 1000<br/>São Paulo - SP</p>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <Phone size={20} className="text-accent flex-shrink-0" />
-                <div className="text-sm text-primary-foreground/80">
-                  <p>(11) 99999-9999</p>
-                  <p>(11) 3333-4444</p>
-                </div>
+              <div className="flex items-start gap-3">
+                <Phone size={18} className="text-accent mt-1 flex-shrink-0" />
+                <a href="tel:+5511999999999" className="text-primary-foreground/70 hover:text-accent transition-colors">(11) 99999-9999</a>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <Mail size={20} className="text-accent flex-shrink-0" />
-                <a 
-                  href="mailto:contato@escritorio.adv.br"
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
-                  contato@escritorio.adv.br
-                </a>
-              </div>
-
-              <div className="flex items-start space-x-3">
-                <Clock size={20} className="text-accent mt-1 flex-shrink-0" />
-                <div className="text-sm text-primary-foreground/80">
-                  <p>Segunda a Sexta: 8h às 18h</p>
-                  <p>Sábado: 8h às 12h</p>
-                </div>
+              <div className="flex items-start gap-3">
+                <Mail size={18} className="text-accent mt-1 flex-shrink-0" />
+                 <a href="mailto:contato@hudsontrajano.adv.br" className="text-primary-foreground/70 hover:text-accent transition-colors break-all">contato@hudsontrajano.adv.br</a>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-primary-light/20">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            
-            <div className="text-sm text-primary-foreground/60">
-              © {currentYear} Advocacia Desouza. Todos os direitos reservados.
-            </div>
-
-            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm text-primary-foreground/60">
-              <a href="#" className="hover:text-accent transition-colors">
-                Política de Privacidade
-              </a>
-              <a href="#" className="hover:text-accent transition-colors">
-                Termos de Uso
-              </a>
-              <a href="#" className="hover:text-accent transition-colors">
-                Aviso Legal
-              </a>
-            </div>
-          </div>
-
-          {/* Legal Notice */}
-          <div className="mt-4 pt-4 border-t border-primary-light/10">
-            <p className="text-xs text-primary-foreground/50 text-center leading-relaxed">
-              OAB/SP n° 123.456 - Dra. Ana Desouza | Este site tem caráter exclusivamente informativo. 
-              As informações aqui contidas não constituem consultoria jurídica e não dispensam a análise 
-              específica de cada caso por profissional habilitado.
+      {/* Barra Inferior */}
+      <div className="bg-black/20">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p className="text-sm text-primary-foreground/60 mb-2 md:mb-0">
+              © {currentYear} Hudson Trajano Advocacia. Todos os direitos reservados.
             </p>
+            <div className="flex space-x-4 text-sm text-primary-foreground/60">
+              <a href="#" className="hover:text-accent transition-colors">Política de Privacidade</a>
+              <a href="#" className="hover:text-accent transition-colors">Termos de Uso</a>
+            </div>
           </div>
         </div>
       </div>

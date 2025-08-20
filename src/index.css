@@ -52,7 +52,7 @@
     --shadow-hover: 0 8px 30px -5px hsl(200 12% 20% / 0.2);
     
     /* Typography Scale */
-    --font-heading: 'Playfair Display', serif;
+    --font-heading: 'Inter', serif;
     --font-body: 'Inter', sans-serif;
     
     --radius: 0.75rem;

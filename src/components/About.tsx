@@ -1,122 +1,100 @@
 import { Button } from '@/components/ui/button';
-import { CheckCircle, Scale, Shield, Heart } from 'lucide-react';
-import aboutPhoto from '@/assets/Foto 7.jpg';
+import { CheckCircle, Scale, Shield, Heart, ArrowRight } from 'lucide-react';
+import aboutPhoto from '@/assets/Foto 7.jpg'; // Certifique-se que o caminho da imagem está correto
 
 const About = () => {
   const values = [
     {
-      icon: Scale,
-      title: 'Ética Profissional',
-      description: 'Comprometimento absoluto com a ética e transparência em todas as relações.'
+      icon: <Scale className="w-8 h-8 text-accent" />,
+      title: 'Ética e Transparência',
+      description: 'Compromisso absoluto com a ética em todas as relações, construindo soluções seguras e transparentes.'
     },
     {
-      icon: Shield,
+      icon: <Shield className="w-8 h-8 text-accent" />,
       title: 'Excelência Técnica',
-      description: 'Conhecimento jurídico sólido e atualização constante nas mudanças da legislação.'
+      description: 'Conhecimento jurídico sólido e atualização constante para oferecer estratégias jurídicas eficazes.'
     },
     {
-      icon: Heart,
-      title: 'Dedicação Total',
-      description: 'Cada caso é tratado com máxima dedicação e atenção personalizada.'
+      icon: <Heart className="w-8 h-8 text-accent" />,
+      title: 'Atendimento Humanizado',
+      description: 'Cada caso é tratado com máxima dedicação, sensibilidade e atenção personalizada.'
     }
   ];
 
   const achievements = [
-    'Especialista em Direito Civil e Empresarial',
-    'Membro da OAB/SP desde 2008',
-    'Pós-graduação em Direito Processual Civil',
-    'Mais de 15 anos de experiência jurídica'
+    'Especialista em Direito das Famílias e Sucessões',
+    'Atuação em divórcios, guarda de filhos e inventários',
+    'Experiência em planejamento sucessório e questões patrimoniais',
+    'Suporte jurídico a casais homoafetivos em processos de parentalidade (FIV)'
   ];
 
   return (
-    <section id="sobre" className="section-padding bg-gradient-elegant">
+    <section id="sobre" className="section-padding bg-white overflow-hidden">
       <div className="container mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Sobre o Escritório
-          </h2>
-          <p className="text-xl text-elegant max-w-2xl mx-auto">
-            Tradição, experiência e inovação a serviço da justiça e dos direitos dos nossos clientes.
-          </p>
-        </div>
+        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-16 items-center">
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Left: Image and Stats */}
-          <div className="space-y-8">
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl shadow-elegant">
-                <img 
-                  src={aboutPhoto} 
-                  alt="Dra. Ana Desouza - Advogada especialista"
-                  className="w-full h-[730px] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
-              </div>
-              
-              {/* Floating Card */}
-              <div className="absolute -bottom-6 -right-6 bg-card p-6 rounded-xl shadow-hover border border-border">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-1">15+</div>
-                  <div className="text-sm text-muted-foreground">Anos de</div>
-                  <div className="text-sm text-muted-foreground">Experiência</div>
-                </div>
-              </div>
+          {/* Coluna da Imagem (Esquerda) */}
+          <div className="relative order-last lg:order-first animate-fade-up">
+            <div className="relative rounded-2xl shadow-2xl aspect-[4/5] overflow-hidden">
+              <img
+                src={aboutPhoto}
+                alt="Dr. Hudson Trajano"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            </div>
+
+            {/* Card Flutuante de Experiência */}
+            <div className="absolute -bottom-8 -right-8 w-40 h-40 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-black/5 flex flex-col items-center justify-center text-center">
+                <div className="text-5xl font-bold text-primary mb-1">15+</div>
+                <div className="text-sm font-medium text-muted-foreground leading-tight">Anos de Experiência</div>
             </div>
           </div>
 
-          {/* Right: Content */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-3xl font-bold text-primary mb-6">
-                Dra. Ana Desouza
-              </h3>
-              <p className="text-elegant text-lg leading-relaxed mb-6">
-                Formada pela renomada Faculdade de Direito da Universidade de São Paulo, 
-                a Dra. Ana Desouza construiu uma carreira sólida baseada na excelência 
-                técnica e no comprometimento com a justiça.
-              </p>
-              <p className="text-elegant text-lg leading-relaxed mb-8">
-                Com mais de 15 anos de experiência, especializou-se em Direito Civil, 
-                Empresarial e Trabalhista, sempre priorizando soluções eficazes e 
-                estratégicas para seus clientes.
-              </p>
+          {/* Coluna de Conteúdo (Direita) */}
+          <div className="animate-fade-up" style={{ animationDelay: '0.2s' }}>
+            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-2">
+              Dr. Hudson Trajano
+            </h2>
+            <h3 className="text-xl font-semibold text-accent mb-6">
+              Especialista em Direito das Famílias e Sucessões
+            </h3>
+            
+            <p className="text-primary/80 leading-relaxed mb-6">
+              O escritório, liderado pelo Dr. Hudson Trajano, destaca-se pela competência e compromisso em oferecer soluções jurídicas personalizadas. Com uma advocacia moderna, aliada à sensibilidade e ao respeito, consolidamo-nos como um espaço acolhedor para as mais variadas demandas familiares e patrimoniais.
+            </p>
 
-              {/* Achievements */}
-              <div className="space-y-3 mb-8">
-                {achievements.map((achievement, index) => (
-                  <div key={index} className="flex items-center space-x-3">
-                    <CheckCircle className="text-accent flex-shrink-0" size={20} />
-                    <span className="text-foreground">{achievement}</span>
+            {/* Lista de Foco de Atuação */}
+            <div className="space-y-3 mb-8">
+              {achievements.map((achievement, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <CheckCircle className="text-accent flex-shrink-0" size={20} />
+                  <span className="text-primary/90">{achievement}</span>
+                </div>
+              ))}
+            </div>
+            
+             <p className="text-primary/80 leading-relaxed mb-8 bg-gray-50/80 p-4 rounded-lg border-l-4 border-accent">
+               Nossa atuação é enriquecida pela vivência pessoal em processos de parentalidade por fertilização in vitro (FIV), o que nos permite compreender profundamente as expectativas e desafios dos nossos clientes nesse caminho.
+            </p>
+
+            {/* Seção de Valores Integrada */}
+            <div className="space-y-6 mb-8">
+              {values.map((value, index) => (
+                <div key={index} className="flex items-start gap-4">
+                  <div className="flex-shrink-0">{value.icon}</div>
+                  <div>
+                    <h4 className="font-bold text-primary text-lg">{value.title}</h4>
+                    <p className="text-primary/80 text-sm">{value.description}</p>
                   </div>
-                ))}
-              </div>
-
-              <Button size="lg" className="btn-primary">
-                Conheça Nossa Trajetória
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Values Section */}
-        <div className="mt-20">
-          <h3 className="text-3xl font-bold text-center text-primary mb-12">
-            Nossos Valores
-          </h3>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value, index) => (
-              <div key={index} className="card-elegant p-8 text-center animate-scale-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="w-16 h-16 bg-gradient-accent rounded-xl flex items-center justify-center mx-auto mb-6">
-                  <value.icon className="text-accent-foreground" size={32} />
                 </div>
-                <h4 className="text-xl font-semibold text-primary mb-4">{value.title}</h4>
-                <p className="text-elegant">{value.description}</p>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <Button size="lg" className="btn-accent">
+              Conheça Nossa Trajetória
+              <ArrowRight className="ml-2" size={20} />
+            </Button>
           </div>
         </div>
       </div>

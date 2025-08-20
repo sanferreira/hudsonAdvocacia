@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 const ContactPage = () => {
   return (
@@ -8,6 +9,7 @@ const ContactPage = () => {
       <Header />
       <main>
         <div>
+          <WhatsAppFloat />
           <Contact />
         </div>
       </main>

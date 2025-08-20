@@ -1,35 +1,25 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import PracticeAreas from "./pages/PracticeAreas";
-import News from "./pages/News";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-const queryClient = new QueryClient();
+// Importe suas páginas
+import HomePage from './pages/Home';
+import AboutPage from './pages/About';
+import AreasPage from './pages/PracticeAreas';
+import NewsPage from './pages/News';
+import ContactPage from './pages/Contact';
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sobre" element={<About />} />
-          <Route path="/areas-de-atuacao" element={<PracticeAreas />} />
-          <Route path="/noticias" element={<News />} />
-          <Route path="/contato" element={<Contact />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sobre" element={<AboutPage />} />
+        <Route path="/areas-de-atuacao" element={<AreasPage />} />
+        <Route path="/noticias" element={<NewsPage />} />
+        <Route path="/contato" element={<ContactPage />} />
+        {/* Você pode adicionar uma rota para página não encontrada (404) aqui se quiser */}
+      </Routes>
+    </Router>
+  );
+}
 
 export default App;
